@@ -2,7 +2,7 @@
 
 Ini catatan dari eksperimen saya membandingkan tiga arsitektur CNN untuk klasifikasi penyakit daun tomat, dilatih menggunakan CPU (tanpa GPU). Hasilnya cukup menarik untuk dibahas — bukan hanya soal model mana yang paling unggul, tapi juga soal salah satu model yang menunjukkan pola performa yang tidak terduga.
 
-![Cover](assets/cover.jpg)
+![Cover](cover.jpg)
 *Caption: Sampah daun tomat sehat vs sakit*
 
 ## Ringkasan cepat
@@ -37,7 +37,7 @@ Semua diuji di dataset **Tomato Leaf Disease Detection** (Kaggle), 10 kelas: 9 j
 
 ## Hasilnya
 
-![Grafik akurasi dan loss validasi](assets/grafik-perbandingan-akurasi-loss.png)
+![Grafik akurasi dan loss validasi](grafik-perbandingan-akurasi-loss.png)
 *Caption: Perbandingan akurasi & loss validasi ketiga model selama training*
 
 ### MobileNetV2 — juara tak terduga
@@ -51,14 +51,14 @@ Akurasinya 78%, dan paling menonjol di kelas *Tomato Yellow Leaf Curl Virus* (F1
 
 Akurasi 74%. Sempurna (recall 1.00) di kelas *Tomato mosaic virus*, tapi kesulitan di *Target Spot* (recall cuma 0.50). Konvergensinya jauh lebih lambat dibanding MobileNetV2 — wajar sih, parameternya jauh lebih banyak.
 
-![Confusion Matrix VGG16](assets/confusion-matrix-vgg16.png)
+![Confusion Matrix VGG16](confusion-matrix-vgg16.png)
 *Caption: Confusion matrix VGG16*
 
 ### ResNet50 — pola kegagalan yang cukup spesifik
 
 Bagian ini yang paling menarik perhatian saya. Akurasinya berada di angka 18%, dengan nilai precision/recall mendekati 0.00 di sebagian besar kelas. Namun ketika saya perhatikan confusion matrix-nya, ternyata modelnya tidak menebak secara acak — sebagian besar prediksi dari hampir semua kelas asli justru terus-menerus diarahkan ke satu kelas yang sama, yaitu *Target Spot*. Jadi bukan tebakan acak, melainkan model yang cenderung "terjebak" pada satu output dominan.
 
-![Confusion Matrix ResNet50](assets/confusion-matrix-resnet50.png)
+![Confusion Matrix ResNet50](confusion-matrix-resnet50.png)
 *Caption: Confusion matrix ResNet50*
 
 Di laporan saya, kegagalan ini saya kaitkan dengan minimnya fine-tuning tambahan untuk arsitektur sedalam ResNet50 pada skenario CPU-only dan epoch terbatas ini. Dugaan saya pribadi (belum saya validasi lebih jauh secara eksperimen), penyebabnya bisa jadi kombinasi dari:
@@ -83,7 +83,7 @@ Ini yang membuat saya semakin yakin: **akurasi statis saja belum cukup** untuk m
 ## Dashboard sederhana buat bandingkan
 
 Saya juga membuat dashboard web sederhana (Flask) untuk mengunggah satu foto daun tomat dan langsung mendapat prediksi dari ketiga model sekaligus, lengkap dengan confidence score masing-masing — sehingga tidak perlu menjalankan skrip terpisah setiap kali ingin membandingkan.
-![Dashboard](assets/dashboard.jpg)
+![Dashboard](dashboard.jpg)
 *Caption: Dashboard Komparasi Sederhana*
 
 

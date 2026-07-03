@@ -3,7 +3,10 @@
 Ini catatan dari eksperimen saya membandingkan tiga arsitektur CNN untuk klasifikasi penyakit daun tomat, dilatih menggunakan CPU (tanpa GPU). Hasilnya cukup menarik untuk dibahas — bukan hanya soal model mana yang paling unggul, tapi juga soal salah satu model yang menunjukkan pola performa yang tidak terduga.
 
 ![Cover](cover.jpg)
+
 *Caption: Sampah daun tomat sehat vs sakit*
+
+
 
 ## Ringkasan cepat
 
@@ -44,8 +47,9 @@ Semua diuji di dataset **Tomato Leaf Disease Detection** (Kaggle), 10 kelas: 9 j
 
 Akurasinya 78%, dan paling menonjol di kelas *Tomato Yellow Leaf Curl Virus* (F1-score 0.96). Loss-nya turun stabil, nggak ada tanda overfitting parah. Kesalahan klasifikasi paling sering muncul antara *Target Spot* dan *Early blight* — masuk akal, dua-duanya sama-sama punya pola bercak cokelat yang memang mirip kalau dilihat sekilas.
 
-![Confusion Matrix MobileNetV2](assets/confusion-matrix-mobilenetv2.png)
+![Confusion Matrix MobileNetV2](confusion-matrix-mobilenetv2.png)
 *Caption: Confusion matrix MobileNetV2*
+
 
 ### VGG16 — solid, tapi berat
 
@@ -83,7 +87,9 @@ Ini yang membuat saya semakin yakin: **akurasi statis saja belum cukup** untuk m
 ## Dashboard sederhana buat bandingkan
 
 Saya juga membuat dashboard web sederhana (Flask) untuk mengunggah satu foto daun tomat dan langsung mendapat prediksi dari ketiga model sekaligus, lengkap dengan confidence score masing-masing — sehingga tidak perlu menjalankan skrip terpisah setiap kali ingin membandingkan.
+
 ![Dashboard](dashboard.jpg)
+
 *Caption: Dashboard Komparasi Sederhana*
 
 
